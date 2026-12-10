@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Render {uv}, {script} and {state} per Mac before loading; see ../README.md. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.r2.outrider</string>
+  <key>ProgramArguments</key>
+  <array><string>{uv}</string><string>run</string><string>--script</string><string>{script}</string></array>
+  <!-- 05:00 on workdays. A run missed asleep fires once on wake. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>5</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>5</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>5</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>5</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>5</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>{state}/outrider.log</string>
+  <key>StandardErrorPath</key><string>{state}/outrider.log</string>
+</dict>
+</plist>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Render {script} and {log} per Mac before loading; see ../README.md. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.r2.porter</string>
+  <key>ProgramArguments</key>
+  <!-- Not /usr/bin/python3: macOS silently denies that Apple binary network-volume access under launchd, with no prompt. -->
+  <array><string>/opt/homebrew/opt/python@3.14/bin/python3.14</string><string>{script}</string></array>
+  <!-- 18:00 Monday to Friday. A run missed asleep fires once on wake; porter.py skips what is not ready. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>{log}</string>
+  <key>StandardErrorPath</key><string>{log}</string>
+</dict>
+</plist>

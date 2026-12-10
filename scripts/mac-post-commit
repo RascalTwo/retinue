@@ -1,0 +1,11 @@
+#!/bin/sh
+# Mirrors private/trunk to the PC's bare repo after each commit, so its retinue-pull task
+# (every 15 min) has something to pull (scripts/README.md). Backgrounded and best-effort:
+# a sleeping PC must not slow or fail a commit; the next commit's push catches it up.
+[ "$(git symbolic-ref --short -q HEAD)" = private/trunk ] || exit 0
+log="$HOME/.agents/state/retinue-push/push.log"
+mkdir -p "$(dirname "$log")"
+( printf '[%s] ' "$(date '+%F %T')"
+  GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10" \
+    git push -q pc private/trunk 2>&1 && echo "ok $(git rev-parse --short HEAD)" ) >> "$log" 2>&1 &
+exit 0

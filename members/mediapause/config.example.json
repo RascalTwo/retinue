@@ -1,0 +1,12 @@
+{
+  "port": 8765,
+  "token": "CHANGE-ME-must-match-on-both-machines",
+  "selfAddress": "127.0.0.1",
+  "peers": [
+    "<other machine Tailscale IP>"
+  ],
+  "exclude": [
+    "obs"
+  ],
+  "verbose": false
+}

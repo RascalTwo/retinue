@@ -1,0 +1,429 @@
+/* The Live screen, ported from the proof of concept's page (its tuning came from rounds of feedback on a phone). Colours come in light and dark pairs; the dark ones are the POC's. */
+:root:has(.live) {
+  font-size: 16px; /* the POC's size: its rem values were tuned at 16px, and the page under Live is hidden */
+}
+.live {
+  --bg: light-dark(#f7f7f5, #101114);
+  --text: light-dark(#1b1c1f, #f2f2f2);
+  --muted: light-dark(#4f525a, #c6c9d0);
+  --line: light-dark(#cfd2d8, #2c2f36);
+  --me: light-dark(#d5e3fa, #23406b);
+  --it: light-dark(#e6e7ea, #22252b);
+  --card: light-dark(#ffffff, #16181d);
+  --ok: light-dark(#13683a, #7ee0a1);
+  --wait: light-dark(#8a5700, #ffd54a);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --sent: light-dark(#1d4ea8, #6aa9ff);
+  --button: light-dark(#ffffff, #26292f);
+  --field: light-dark(#ffffff, #1c1e23);
+  --pressed: light-dark(#e1e4ea, #2b2f37);
+  --partial: light-dark(#1b3b73, #dbe6fa);
+  --partial-line: light-dark(#8aa6d6, #3a557f);
+  --on: light-dark(#1d4ea8, #2f6fd6);
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: min(100%, 40rem);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow: hidden;
+}
+.live :where(*) {
+  box-sizing: border-box; /* so a width includes the padding, and nothing slides under the camera */
+}
+.live[role="alert"] {
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+.live :where(h1) {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.live :where(button) {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 0.7rem;
+  color: var(--text);
+  background: var(--button);
+  border-color: var(--muted);
+}
+.live-room {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.live-chat {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: max(0.7rem, env(safe-area-inset-top)) 0.8rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.live-chat > * {
+  flex: none;
+}
+.live-chat > [data-beside] {
+  align-self: start;
+  width: calc(100% - var(--cam-width, 0px) - 1rem);
+  max-width: none;
+}
+.live-me,
+.live-it {
+  max-width: 88%;
+  border-radius: 0.9rem;
+  padding: 0.45rem 0.7rem;
+  overflow-wrap: anywhere;
+}
+.live-me p,
+.live-it p {
+  margin: 0;
+}
+.live-me {
+  align-self: end;
+  background: var(--me);
+  border-end-end-radius: 0.25rem;
+}
+.live-it {
+  align-self: start;
+  background: var(--it);
+  border-end-start-radius: 0.25rem;
+}
+.live-me[data-route="none"] {
+  background: none;
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+}
+.live :is(.live-me, .live-it) small {
+  display: block;
+  margin-block-start: 0.15rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.live-partial {
+  align-self: end;
+  margin: 0;
+  max-width: 88%;
+  font-style: italic;
+  color: var(--partial);
+  border: 1px solid var(--partial-line);
+  border-radius: 0.9rem;
+  padding: 0.45rem 0.7rem;
+  overflow-wrap: anywhere;
+}
+.live-pics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block-start: 0.3rem;
+}
+.live-pics button {
+  padding: 0;
+  border: 0;
+  background: none;
+  min-height: 0;
+  border-radius: 0.4rem;
+}
+.live-pics img {
+  display: block;
+  height: 4rem;
+  border-radius: 0.4rem;
+}
+.live-card .live-pics img {
+  height: 3.2rem;
+}
+/* A request: calm, one stripe that says where it is (waiting, asked, done, couldn't). */
+.live-card {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 0.4rem;
+  align-items: center;
+  padding: 0.4rem 0.2rem 0.4rem 0.6rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--wait);
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  overflow-wrap: break-word; /* a long number moves to its own line before it is cut */
+}
+.live-card[data-state="sent"] {
+  border-inline-start-color: var(--sent);
+}
+.live-card[data-state="done"] {
+  border-inline-start-color: var(--ok);
+}
+.live-card[data-state="failed"],
+.live-card[data-state="lost"],
+.live-card[data-unsure] {
+  border-inline-start-color: var(--bad);
+}
+.live-card p {
+  margin: 0;
+  padding-block: 0.15rem;
+}
+.live-card > .live-pics,
+.live-card > small,
+.live-card > .live-answer,
+.live-card > button.live-more {
+  grid-column: 1 / -1;
+}
+.live-card > small,
+.live-card > .live-answer {
+  padding-inline-end: 0.35rem; /* the card's right padding is small so the number beside the X fits */
+}
+.live-card small {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.live-card .live-answer {
+  margin: 0;
+  font-size: 1rem;
+}
+.live-card .live-state[data-ok] {
+  color: var(--ok);
+}
+.live-card .live-ask {
+  color: var(--bad);
+}
+.live-card button.live-more {
+  justify-self: start;
+  min-height: 2.75rem;
+}
+.live-x {
+  width: 1.8rem;
+  height: 1.8rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  border-radius: 50%;
+}
+.live-cam {
+  position: absolute;
+  inset-block-start: max(0.6rem, env(safe-area-inset-top));
+  inset-inline-end: 0.7rem;
+  z-index: 1;
+}
+.live-cam video {
+  display: block;
+  height: clamp(11rem, 30dvh, 17rem);
+  width: auto;
+  max-width: 50vw;
+  object-fit: contain; /* the whole picture, never cropped */
+  border-radius: 0.7rem;
+  background: #000;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.67);
+}
+.live-camtap {
+  position: absolute;
+  inset: 0;
+  background: none;
+  border: 0;
+  border-radius: 0.7rem;
+}
+.live-code {
+  position: absolute;
+  inset-inline: 0.35rem;
+  inset-block-end: 0.35rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 0.5rem;
+  background: #7ee0a1;
+  color: #04301a;
+  font-weight: 700;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.live-code[data-on] {
+  opacity: 1;
+}
+.live > footer {
+  flex: none;
+  border-block-start: 1px solid var(--line);
+  padding: 0.35rem 0.7rem max(0.35rem, env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+.live-problem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.2rem 0;
+  color: var(--bad);
+}
+.live-busy {
+  display: block;
+  margin: 0.2rem 0;
+  color: var(--wait);
+  text-align: center;
+}
+.live .live-icon:disabled {
+  opacity: 0.5;
+}
+.live-problem button {
+  min-height: 2.75rem;
+}
+.live-type {
+  display: flex;
+  gap: 0.5rem;
+  padding-block: 0.2rem 0.35rem;
+}
+.live-type input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+  background: var(--field);
+  color: var(--text);
+  border: 1px solid var(--muted);
+  border-radius: 0.7rem;
+  padding: 0.5rem 0.7rem;
+}
+.live-bar {
+  display: flex;
+  justify-content: space-around;
+}
+.live .live-icon {
+  width: 3.2rem;
+  height: 2.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+}
+.live .live-icon svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.live .live-icon rect {
+  fill: none; /* styles.css fills a pressed button's rect: not here */
+}
+.live .live-icon .off {
+  display: none;
+}
+.live .live-icon[aria-pressed="false"] {
+  color: var(--wait);
+}
+.live .live-icon[aria-pressed="false"] .off {
+  display: block;
+}
+.live .live-icon[aria-expanded="true"] {
+  background: var(--pressed);
+}
+.live-menu {
+  inset: auto 0.7rem calc(4rem + env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--field);
+  color: var(--text);
+  padding: 0.4rem;
+}
+.live-menu button {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.9rem;
+  text-align: start;
+  border: 0;
+  background: none;
+}
+.live-switch {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.9rem;
+}
+.live-switch {
+  margin-block-start: 0.3rem;
+  border-block-start: 1px solid var(--line);
+}
+/* A switch drawn on the checkbox, which still carries the state and the keyboard. */
+.live-switch > input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  display: block;
+  inline-size: 2.75rem; /* beats the page's full-width inputs */
+  block-size: 1.6rem;
+  margin: 0;
+  padding: 0;
+  border-radius: 1rem;
+  background: var(--line);
+  transition: background 0.15s;
+}
+.live-switch > input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.2rem;
+  inset-inline-start: 0.2rem;
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  border-radius: 50%;
+  background: var(--card);
+  transition: translate 0.15s;
+}
+.live-switch > input[type="checkbox"]:checked {
+  background: var(--ok);
+}
+.live-switch > input[type="checkbox"]:checked::before {
+  translate: 1.15rem 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-switch input,
+  .live-switch > input[type="checkbox"]::before {
+    transition: none;
+  }
+}
+.live-menu small {
+  display: block;
+  max-width: 16rem;
+  padding: 0 0.9rem 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.live :where(button, input):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.sheet form {
+  display: flex;
+  gap: 0.6rem;
+}
+.sheet form > button {
+  flex: 1;
+}
+.live .viewer .bar {
+  justify-content: flex-end;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-code {
+    transition: none;
+  }
+}

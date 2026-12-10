@@ -1,0 +1,87 @@
+{
+  "name": "switchboard",
+  "author": "RascalTwo",
+  "version": "1.0.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Switchboard",
+    "uuid": "91cc4479-5ab5-4348-8ff6-7303e1da5ec0",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "messageKeys": [
+      "Ready",
+      "Transcript",
+      "Status",
+      "Approve",
+      "Failed",
+      "Answer",
+      "From",
+      "ListSessions",
+      "SessionIndex",
+      "SessionCount",
+      "SessionName",
+      "SessionInfo",
+      "Pick",
+      "Estimate",
+      "Fast",
+      "StopNow",
+      "Quiet"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "ICON_UP",
+          "file": "images/up.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_DOWN",
+          "file": "images/down.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_STOP",
+          "file": "images/stop.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_SEND",
+          "file": "images/send.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_LIST",
+          "file": "images/list.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_MIC",
+          "file": "images/mic.png",
+          "menuIcon": true
+        }
+      ]
+    },
+    "usesPermissions": [
+      "WatchMicrophone",
+      {
+        "name": "Internet",
+        "parameters": {
+          "domains": [
+            "{{HOST}}"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "lib": ["esnext"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true
+  },
+  // `deployment` is here for the one TypeScript file in it. Scripts that are run by hand are
+  // exactly the ones nobody notices have rotted, so they get the same typechecking and the same
+  // type-aware lint rules as the services — being outside every tsconfig is how a script quietly
+  // stops compiling.
+  "include": ["contracts", "services", "deployment"]
+}

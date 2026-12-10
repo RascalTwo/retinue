@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template. `steno install` substitutes {python}, {steno}, {repo} and writes the
+     result to ~/Library/LaunchAgents/com.steno.sweep.plist.
+
+     No concurrency guard is needed here: launchd will not start a second copy of
+     a job while the previous one is still running, which is exactly the
+     concurrency-1 rule. A sweep that picks up a long backlog simply runs long. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.steno.sweep</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>{python}</string>
+    <string>{steno}</string>
+    <string>sweep</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>{repo}</string>
+
+  <!-- launchd hands a job a minimal PATH (/usr/bin:/bin:/usr/sbin:/sbin) that
+       excludes Homebrew, so ffprobe/ffmpeg/mlx_whisper are all invisible to it.
+       `steno install` copies the PATH of the shell it was run from, which is by
+       definition one that can reach those tools. -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>{path}</string>
+
+    <!-- The catalog is its own repo; the code rides in retinue. Baked in at
+         install time from the installing shell, so `STENO_DATA=... steno install`
+         is what pins it. Without it steno exits rather than reporting an empty
+         catalog and re-transcribing everything. -->
+    <key>STENO_DATA</key>
+    <string>{data}</string>
+  </dict>
+
+  <key>StartInterval</key>
+  <integer>60</integer>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Belt and braces alongside the daemon's own os.nice(10). -->
+  <key>Nice</key>
+  <integer>10</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>{repo}/daemon/sweep.log</string>
+  <key>StandardErrorPath</key>
+  <string>{repo}/daemon/sweep.log</string>
+</dict>
+</plist>

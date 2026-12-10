@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Render {uv}, {script} and {state} per Mac before loading; see ../README.md. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.r2.usher</string>
+  <key>ProgramArguments</key>
+  <array><string>{uv}</string><string>run</string><string>--script</string><string>{script}</string></array>
+  <!-- Not StartInterval: launchd drops those firings during sleep, while a missed calendar interval fires once on wake.
+       The hours are gated in usher.py, because a wake fires it whatever the time. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Minute</key><integer>15</integer></dict>
+    <dict><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Minute</key><integer>45</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>{state}/usher.log</string>
+  <key>StandardErrorPath</key><string>{state}/usher.log</string>
+</dict>
+</plist>

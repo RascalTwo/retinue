@@ -1,0 +1,10 @@
+records/** -text
+hashes/**  -text
+progress/** -text
+
+# Both machines append to these and commit. Two appends is a textbook conflict,
+# and a conflict wedges the repo so the daemon cannot commit transcripts at all.
+# `union` takes both sides instead of conflicting: duplicate ignore lines are
+# harmless, a frozen catalog is not.
+.stenoignore      merge=union
+.stenoignore-sha  merge=union

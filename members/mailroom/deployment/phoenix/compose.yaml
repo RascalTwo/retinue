@@ -1,0 +1,33 @@
+# Phoenix — the review surface. See docs/adr/0002-phoenix-over-a-bespoke-review-ui.md.
+#
+# Ports are deliberately *not* Phoenix's defaults (6006 / 4317). Nothing here should collide with
+# another Phoenix someone starts by hand to look at something unrelated, and a wrong-instance
+# collision is the kind of thing that looks like missing traces rather than like a mistake.
+#
+# One service, no Postgres. Phoenix falls back to its own SQLite, which is plenty for one person's
+# mail — but *only* if it has somewhere durable to put it: with no working directory it writes to a
+# temp folder, and every annotation is lost on restart.
+#
+# It lives in `data/phoenix/`, beside the services' own databases, rather than in a Docker named
+# volume. Annotations are slow to produce and impossible to reconstruct, and a bind mount is the
+# version you can see, back up and copy without knowing anything about Docker — a named volume is
+# exactly as durable and far easier to throw away by accident with a stray `compose down -v`.
+#
+# It is still Phoenix's own database, and must not become a second home for what is already in
+# steward.sqlite or herald.sqlite — ADR 0002 is explicit that the operational record and the
+# judgement of it stay separate. `data/` is gitignored, so none of it is ever committed.
+services:
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: r2-phoenix
+    restart: unless-stopped
+    ports:
+      - "6784:6784" # UI, and the OTLP/HTTP trace collector at /v1/traces
+      - "6785:6785" # OTLP/gRPC trace collector
+    environment:
+      PHOENIX_PORT: "6784"
+      PHOENIX_GRPC_PORT: "6785"
+      PHOENIX_WORKING_DIR: /data
+    volumes:
+      # Relative to this file, so it resolves the same wherever the repo is checked out.
+      - ../../data/phoenix:/data

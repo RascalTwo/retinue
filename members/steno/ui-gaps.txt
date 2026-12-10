@@ -1,0 +1,7 @@
+# CLI commands the web UI cannot do yet: no file in web/src (bar the generated
+# api.gen.ts and tests) names any of the command's /api routes. A route alone is not
+# enough; a screen has to call it. tests/test_api.py derives this list and fails when it
+# disagrees in either direction, and when it outgrows the baseline below.
+# Commands that should never be in the UI go in cli-only.txt instead. Granularity is
+# the top-level command: `review` counts as one, covered by the Review and People screens.
+# baseline: 0   (a ratchet: lower it as lines go, never raise it)

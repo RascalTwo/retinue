@@ -1,0 +1,38 @@
+node_modules
+
+# Databases. The glob is loose on purpose: in the previous repo `*.sqlite` and
+# `*.sqlite-*` both missed `r2-pa.sqlite.archived-2026-07-25`, and a real inbox
+# ledger ended up committed because of it.
+*.sqlite*
+*.db
+data/
+
+# The spool. Entries hold raw message bodies from a real mailbox.
+queue/
+
+# Anything captured from a real inbox. Never commit these.
+fixtures/
+*.jsonl
+# Throwaway measurement scratch. `bench-messages.json` — 16 real messages pulled back out of Gmail
+# to measure task I against — was committed on 2026-08-09 because the rules above are all directory
+# or extension shaped and a bare `.json` at the root matched none of them.
+bench-*
+
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+*.tsbuildinfo
+coverage
+
+# Console logs the Playwright MCP server drops beside whatever launched it.
+.playwright-mcp/
+
+# Per-mailbox classifier prompts are named for the mailbox they override, so the
+# FILENAME carries a real address even when the content is harmless. Kept on disk,
+# out of git. `email.md` is the default every mailbox falls back to, and
+# `example@example.com.md` is the worked example.
+services/steward/prompts/*@*.md
+!services/steward/prompts/example@example.com.md

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template. `steno install` substitutes {python}, {steno}, {repo} and {path} and
+     writes the result to ~/Library/LaunchAgents/com.steno.sync.plist.
+
+     Separate from the sweep on purpose. launchd will not start a second copy of a
+     job while the previous one runs, so a sync that stalls on an unreachable peer
+     delays only the next sync — transcription is on its own job and keeps going.
+     Folding this into the sweep would put the network on the critical path of
+     every transcription, which is how the launchd hang stopped everything. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.steno.sync</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>{python}</string>
+    <string>{steno}</string>
+    <string>sync</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>{repo}</string>
+
+  <!-- git and ssh are not on launchd's minimal PATH either. -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>{path}</string>
+
+    <!-- The catalog is its own repo; the code rides in retinue. Baked in at
+         install time from the installing shell, so `STENO_DATA=... steno install`
+         is what pins it. Without it steno exits rather than reporting an empty
+         catalog and re-transcribing everything. -->
+    <key>STENO_DATA</key>
+    <string>{data}</string>
+  </dict>
+
+  <!-- Five minutes. Records are small and the peer is often asleep; there is
+       nothing to gain from hammering it every minute. -->
+  <key>StartInterval</key>
+  <integer>300</integer>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>Nice</key>
+  <integer>10</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>{repo}/daemon/sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>{repo}/daemon/sync.log</string>
+</dict>
+</plist>

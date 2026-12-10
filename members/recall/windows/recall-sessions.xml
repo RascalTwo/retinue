@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- The PC's twin of launchd/com.recall.sessions.plist: every 15 min, sessions.py sync (index this
+     PC's chats, mirror the Mac's, pull the Mac's part). S4U: runs logged off, with this user's
+     ~/.ssh for the Mac. Install: Register-ScheduledTask recall-sessions -Xml ((Get-Content -Raw this).Replace("__USER__",$env:USERNAME).Replace("__HOME__",$env:USERPROFILE).Replace("__REPO__","D:\retinue")). -->
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>recall: index this PC's chats, copy the Mac's part (members/recall/sessions.py sync)</Description>
+    <URI>\recall-sessions</URI>
+  </RegistrationInfo>
+  <Triggers>
+    <TimeTrigger>
+      <Enabled>true</Enabled>
+      <StartBoundary>2020-01-01T00:00:00</StartBoundary>
+      <Repetition><Interval>PT15M</Interval><StopAtDurationEnd>false</StopAtDurationEnd></Repetition>
+    </TimeTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <UserId>__USER__</UserId>
+      <LogonType>S4U</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <Enabled>true</Enabled>
+    <ExecutionTimeLimit>PT12H</ExecutionTimeLimit>
+    <Priority>7</Priority>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>cmd.exe</Command>
+      <Arguments>/c "__HOME__\.local\bin\uv.exe run --quiet --script __REPO__\members\recall\sessions.py sync &gt;&gt; __HOME__\.cache\recall\sessions.log 2&gt;&amp;1"</Arguments>
+      <WorkingDirectory>__REPO__\members\recall</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

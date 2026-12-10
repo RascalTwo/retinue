@@ -1,0 +1,47 @@
+#!/bin/sh
+# steno's one gate: ruff, pyright, pytest under coverage with two floors (whole tree, library); then the
+# web UI: API types current, tsc, eslint, unit tests, build, and the headless browser suite.
+# Runs every step even after a failure, then exits non-zero if any failed.
+cd "$(dirname "$0")" || exit 1
+failed=""
+
+step() {
+    name=$1; shift
+    if "$@"; then echo "check: $name ok"; else echo "check: $name FAILED"; failed="$failed $name"; fi
+}
+
+# The steno/ library alone has its own floor, so the CLI and tests cannot carry an
+# untested library. A ratchet like fail_under in pyproject.toml: raise it, never lower it.
+LIBRARY_FLOOR=91    # ratchet: 80 when split out, 86 gauntlet fixes, 91 with tickets 13-15 and their review fixes
+
+coverage_step() {
+    rm -f .coverage .coverage.*
+    uv run --locked coverage run -m pytest -q &&
+        uv run --locked coverage combine -q &&
+        uv run --locked coverage report --skip-covered &&
+        echo "check: library (steno/*) coverage, floor $LIBRARY_FLOOR%: $(uv run --locked \
+            coverage report --include='steno/*' --format=total)" &&
+        uv run --locked coverage report --include='steno/*' --fail-under=$LIBRARY_FLOOR >/dev/null
+}
+
+step ruff uv run --locked ruff check .
+step pyright uv run --locked pyright
+step tests+coverage coverage_step
+
+web() { npm --prefix web run --silent "$@"; }
+# Reinstall when the lockfile is newer than what is installed, not only when missing.
+[ web/node_modules/.package-lock.json -nt web/package-lock.json ] ||
+    npm --prefix web ci --silent || failed="$failed web-install"
+step web-api-types web api:check
+step web-tsc web typecheck
+step web-eslint web lint
+step web-unit web test
+step web-build web build -- --logLevel warn
+step web-browser web browser
+
+# CLI commands the UI cannot do yet. tests/test_api.py keeps this list honest and shrinking.
+gaps=$(grep -v '^#' ui-gaps.txt | grep -c .)
+echo "check: ui-gaps $gaps:$(grep -v '^#' ui-gaps.txt | tr '\n' ' ' | sed 's/^/ /')"
+
+if [ -n "$failed" ]; then echo "check: FAILED:$failed"; exit 1; fi
+echo "check: all green"

@@ -1,0 +1,469 @@
+:root {
+  --bg: #101318;
+  --card: #1b2029;
+  --line: #2a3140;
+  --text: #eef1f6;
+  --muted: #9aa4b5;
+  --accent: #5fb3ff;
+  --good: #5fd39a;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.3 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+:where(a, button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+  padding: 14px 14px 10px;
+}
+header input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+main {
+  padding: 0 14px;
+}
+footer {
+  padding: 28px 14px 20px;
+  text-align: center;
+}
+h2 {
+  margin: 10px 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.note {
+  color: var(--muted);
+}
+.link,
+.back {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: var(--accent);
+}
+.link {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+/* Places: a mosaic of up to four pictures per place, then the Everything row. */
+.places,
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.place,
+.thing {
+  display: block;
+  height: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 1px;
+  aspect-ratio: 1;
+  background: var(--line);
+}
+.mosaic > * {
+  min-height: 0;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill the tile: phone photos would otherwise sit between bright bars */
+  background: var(--card);
+}
+.none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 8px;
+  background: #232a35;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+.label {
+  display: block;
+  padding: 8px 10px 10px;
+  font-size: 15px;
+}
+.place .label {
+  font-weight: 600;
+}
+.label small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.everything {
+  display: block;
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+/* A thing: its picture as big as the column allows, how much is left on it, the name under it. */
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4; /* the shape of a phone photo, so filling the tile crops little */
+}
+.left {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(16 19 24 / 0.85);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.secret form {
+  display: grid;
+  gap: 12px;
+}
+.secret h1 {
+  margin: 24px 0 8px;
+}
+.secret label {
+  display: grid;
+  gap: 6px;
+}
+.secret input,
+.secret button {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.secret button {
+  background: var(--accent);
+  color: #04111f;
+  font-weight: 600;
+  border: 0;
+}
+
+/* The Scan button, always in reach of a thumb. */
+.scan {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  padding: 15px 34px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #04111f;
+  font-weight: 600;
+  font-size: 17px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+}
+footer {
+  padding-bottom: 90px; /* clear of the Scan button */
+}
+
+/* The scanner: camera on top, the scanned product under it. */
+.scanner {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.camera {
+  position: relative;
+  flex: 0 0 38dvh;
+  background: #000;
+  overflow: hidden;
+}
+.camera video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.frame {
+  position: absolute;
+  inset: 30% 12%;
+  border: 3px solid var(--accent);
+  border-radius: 12px;
+}
+.camera .close {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(16 19 24 / 0.8);
+}
+.camera .light {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(16 19 24 / 0.8);
+}
+.camera .light[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+/* Taking a picture: the camera in the shape of a tile, the shutter under it. */
+.taker {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: var(--text);
+}
+.taker[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 0 20px;
+  background: var(--bg);
+}
+.taker .camera {
+  flex: none;
+  aspect-ratio: 3 / 4;
+  max-height: 75dvh;
+}
+.taker [role="alert"] {
+  margin: 0 14px;
+}
+.shutter {
+  margin: auto 14px 0;
+  min-height: 64px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 18px;
+  font-weight: 600;
+}
+.sheet {
+  flex: 1;
+  overflow: auto;
+  padding: 14px;
+}
+
+/* One product and its choices. */
+.product {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.product .photo {
+  flex: none;
+  width: 34%;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.product .retake {
+  position: absolute;
+  inset: auto 6px 6px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(16 19 24 / 0.85);
+  font-size: 13px;
+}
+.product h2 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 19px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.product p {
+  margin: 2px 0;
+}
+h3 {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.actions,
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.choices {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 0;
+}
+.actions button,
+.choices button {
+  min-height: 52px;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  font-weight: 600;
+}
+.actions button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04111f;
+}
+.choices .suggested {
+  border-color: var(--good);
+  box-shadow: inset 0 0 0 1px var(--good);
+  background: color-mix(in oklab, var(--good) 18%, var(--card));
+}
+.choices [data-last]::after {
+  content: "last used";
+  display: block;
+  color: var(--good);
+  font-size: 12px;
+  font-weight: 500;
+}
+.choices small {
+  color: var(--muted);
+  font-weight: 400;
+}
+button:disabled {
+  opacity: 0.45;
+}
+.done {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #1d4a2e;
+  color: #b6f2cf;
+  font-size: 17px;
+  font-weight: 600;
+}
+.done button {
+  padding: 6px 14px;
+  border: 1px solid var(--good);
+  border-radius: 10px;
+  background: none;
+  color: var(--good);
+}
+
+/* A new thing's card: its name and size to check, pieces in a pack, then where it goes. */
+.new .fields {
+  flex: 1;
+  min-width: 0;
+}
+.new label {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.new label :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 16px; /* 16px or more, so the phone doesn't zoom in on focus */
+  resize: none;
+}
+.new ::placeholder {
+  color: var(--muted);
+  font-style: italic; /* so an empty field doesn't read as one filled in */
+  opacity: 1;
+}
+.new .product {
+  align-items: flex-start;
+}
+.count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.count button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 22px;
+  font-weight: 600;
+}
+.count output {
+  min-width: 2ch;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+.count .note {
+  font-size: 14px;
+}
+h3 .note {
+  font-weight: 400;
+}
+fieldset.count {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.count legend {
+  margin: 16px 0 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}

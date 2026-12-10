@@ -1,0 +1,2 @@
+# A patch must stay LF on Windows checkouts, or `patch` rejects every hunk (live/test_door.py).
+*.patch text eol=lf

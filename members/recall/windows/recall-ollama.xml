@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- Ollama for recall on the PC, from boot and logged off (S4U), started again within 15 min if it dies
+     (while one runs, IgnoreNew skips the tick): an ssh
+     session's `ollama list` can't start the app ("Unable to init instance"); `ollama serve` can.
+     Install: Register-ScheduledTask recall-ollama -Xml ((Get-Content -Raw this).Replace("__USER__",$env:USERNAME).Replace("__HOME__",$env:USERPROFILE).Replace("__REPO__","D:\retinue")). -->
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>ollama serve for recall (embedding queries, chats, transcripts, frames)</Description>
+    <URI>\recall-ollama</URI>
+  </RegistrationInfo>
+  <Triggers>
+    <BootTrigger><Enabled>true</Enabled></BootTrigger>
+    <TimeTrigger>
+      <Enabled>true</Enabled>
+      <StartBoundary>2020-01-01T00:00:00</StartBoundary>
+      <Repetition><Interval>PT15M</Interval><StopAtDurationEnd>false</StopAtDurationEnd></Repetition>
+    </TimeTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <UserId>__USER__</UserId>
+      <LogonType>S4U</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <Enabled>true</Enabled>
+    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>__HOME__\AppData\Local\Programs\Ollama\ollama.exe</Command>
+      <Arguments>serve</Arguments>
+    </Exec>
+  </Actions>
+</Task>

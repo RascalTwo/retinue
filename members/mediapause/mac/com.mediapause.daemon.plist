@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A TEMPLATE. `mac/install.sh` substitutes __ROOT__ and loads it; the repo
+     holds no absolute path, so this works from wherever the member lives.
+     No PATH block is needed (unlike com.steno.sweep): the daemon shells out to
+     /usr/bin/perl by absolute path, so launchd's minimal PATH is fine.
+     KeepAlive, not StartInterval - a long-running daemon, not a sweep. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.mediapause.daemon</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__ROOT__/mac/MediaPause.app/Contents/MacOS/mediapause</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__ROOT__</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>__ROOT__/mediapause.log</string>
+  <key>StandardErrorPath</key>
+  <string>__ROOT__/mediapause.log</string>
+</dict>
+</plist>

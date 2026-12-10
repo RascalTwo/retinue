@@ -1,0 +1,13 @@
+{
+  "code": "0075450556407",
+  "errors": [],
+  "product": {
+    "brands": "Hy-Vee",
+    "code": "0075450556407",
+    "packaging_shapes_tags": [],
+    "product_name": "Corn Puffs"
+  },
+  "result": { "id": "product_found", "lc_name": "Product found", "name": "Product found" },
+  "status": "success",
+  "warnings": []
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Render {uv}, {script}, {state} and {home} per Mac before loading; see ../README.md. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.r2.switchboard</string>
+  <key>ProgramArguments</key>
+  <array><string>{uv}</string><string>run</string><string>--quiet</string><string>--script</string><string>{script}</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <!-- Unset means throttled CPU and I/O; someone is waiting on the watch for every request. -->
+  <key>ProcessType</key><string>Interactive</string>
+  <!-- Binding fails until Tailscale is up at login: keep trying. -->
+  <key>ThrottleInterval</key><integer>15</integer>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>{home}/.local/bin:/opt/homebrew/bin:/usr/bin:/bin</string></dict>
+  <key>StandardOutPath</key><string>{state}/run.log</string>
+  <key>StandardErrorPath</key><string>{state}/run.log</string>
+</dict>
+</plist>

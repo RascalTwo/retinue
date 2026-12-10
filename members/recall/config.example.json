@@ -1,0 +1,9 @@
+{
+  "aliases": {"mac": "my-mac", "pc": "my-pc"},
+  "peers": {
+    "my-mac": {"ssh": "alice@my-mac.my-tailnet.ts.net", "home": "~",
+               "recall": "/opt/homebrew/bin/uv run --quiet --script ~/retinue/members/recall/recall.py"},
+    "my-pc": {"ssh": "my-pc", "home": "%USERPROFILE%",
+              "recall": "uv run --quiet --script D:\\retinue\\members\\recall\\recall.py"}
+  }
+}

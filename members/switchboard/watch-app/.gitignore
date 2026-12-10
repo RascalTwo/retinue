@@ -1,0 +1,5 @@
+build/
+src/pkjs/secret.js
+src/pkjs/config.js
+package.json
+.lock-waf*

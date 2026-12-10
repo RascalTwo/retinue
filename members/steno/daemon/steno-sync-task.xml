@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- Template. `steno install` substitutes {python}, {steno} and {repo} and registers
+     it with schtasks as 'steno-sync'.
+
+     The PC's working clone and its bare repo are both on E:, so this side of the
+     sync is a local filesystem operation and cannot fail on the network. It is
+     still a separate task from the sweep, for the same reason as on the Mac. -->
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>steno sync - exchange records with the bare repo</Description>
+    <URI>\steno-sync</URI>
+  </RegistrationInfo>
+  <!-- TimeTrigger with a start boundary in the past, for the same reason as the
+       sweep task: a LogonTrigger alone never starts when the task is registered
+       from a session that is already logged on. -->
+  <Triggers>
+    <TimeTrigger>
+      <Enabled>true</Enabled>
+      <StartBoundary>2020-01-01T00:00:00</StartBoundary>
+      <Repetition>
+        <Interval>PT5M</Interval>
+        <StopAtDurationEnd>false</StopAtDurationEnd>
+      </Repetition>
+    </TimeTrigger>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+      <Repetition>
+        <Interval>PT5M</Interval>
+        <StopAtDurationEnd>false</StopAtDurationEnd>
+      </Repetition>
+    </LogonTrigger>
+  </Triggers>
+  <!-- S4U ("run whether the user is logged on or not", no stored password) rather
+       than InteractiveToken. InteractiveToken runs the task on the interactive
+       desktop, so cmd.exe paints a real console window every single tick - a
+       visible flash every 5 minutes for the sync and every hour for the sweep.
+       S4U runs it in a non-interactive session with no window at all. Note that
+       <Hidden> does NOT do this: it hides the task in the Task Scheduler UI, not
+       the window. Safe here because every path these tasks touch is local disk,
+       and the outbound SSH that drives the peer reads a plaintext key file
+       rather than the credential vault, which an S4U token could not unlock. -->
+  <Principals>
+    <Principal id="Author">
+      <UserId>{user}</UserId>
+      <LogonType>S4U</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>false</AllowHardTerminate>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <Enabled>true</Enabled>
+    <Hidden>false</Hidden>
+    <ExecutionTimeLimit>PT1H</ExecutionTimeLimit>
+    <Priority>7</Priority>
+  </Settings>
+  <!-- Routed through cmd.exe for the redirection Task Scheduler's Exec cannot do. -->
+  <Actions Context="Author">
+    <Exec>
+      <Command>cmd.exe</Command>
+      <Arguments>/c "set STENO_DATA={data}&amp;&amp; "{python}" "{steno}" sync &gt;&gt; "{repo}\daemon\sync.log" 2&gt;&amp;1"</Arguments>
+      <WorkingDirectory>{repo}</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

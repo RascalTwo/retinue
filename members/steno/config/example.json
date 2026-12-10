@@ -1,0 +1,19 @@
+{
+  "machine": "a-laptop",
+  "roots": ["/path/to/Movies", "D:\\Recordings"],
+  "ignore": ["**/*.imovielibrary/**", "**/Original Media/**", "**/node_modules/**"],
+  "order": "newest",
+  "media_extensions": [".mkv", ".mp4", ".mov", ".m4v", ".webm", ".avi"],
+  "language": "en",
+  "transcribe_media": "/path/to/transcribe-media/transcribe.sh",
+  "env": {
+    "WHISPER_CPP_BIN": "C:\\whisper.cpp\\build\\Release\\whisper-cli.exe",
+    "WHISPER_CPP_MODEL": "C:\\whisper.cpp\\models\\ggml-large-v3-turbo.bin"
+  },
+  "sync_peer": {
+    "host": "you@the-other-machine.example.ts.net",
+    "command": "/usr/bin/python3 /path/to/steno/steno.py sync"
+  },
+  "media_hosts": {"the-other-machine": {"host": "you@the-other-machine.example.ts.net",
+                                        "shell": "posix"}}
+}

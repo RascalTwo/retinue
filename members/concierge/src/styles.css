@@ -1,0 +1,358 @@
+:root {
+  color-scheme: light dark;
+  font:
+    17px/1.45 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h1 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.machines {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+button {
+  font: inherit;
+  padding: 0.6rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid color-mix(in oklab, CanvasText 30%, transparent);
+  background: color-mix(in oklab, Canvas 90%, CanvasText);
+  color: CanvasText;
+  transition:
+    scale 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+button:hover:not(:disabled) {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+}
+button:active:not(:disabled) {
+  scale: 0.97;
+}
+button:disabled {
+  opacity: 0.45;
+}
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid CanvasText;
+  outline-offset: 3px;
+}
+button.link {
+  border: 0;
+  background: none;
+  padding: 0.2rem 0.3rem;
+  text-decoration: underline;
+}
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+.talk {
+  flex: 1;
+  min-height: 7rem;
+  font-size: 1.4rem;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.talk[aria-pressed="true"] {
+  background: color-mix(in oklab, Canvas 60%, red);
+}
+.heard {
+  font-style: italic;
+}
+.failed {
+  color: color-mix(in oklab, CanvasText 40%, red);
+}
+.answer p {
+  white-space: pre-wrap;
+}
+.rows {
+  list-style: none;
+  padding: 0;
+}
+.rows li {
+  margin: 0.4rem 0;
+}
+.rows button {
+  width: 100%;
+  text-align: start;
+}
+.info,
+time,
+em {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.unsent {
+  opacity: 0.6;
+}
+input:not([type="file"]) {
+  font: inherit;
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0 0.8rem;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+footer button.link {
+  margin-inline-start: -0.3rem; /* its padding, so the words line up */
+}
+footer {
+  margin-top: 2rem;
+}
+.compose textarea {
+  font: inherit;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  field-sizing: content;
+  resize: none; /* it grows by itself */
+  min-block-size: 3lh;
+  max-block-size: 10lh;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  border: 1px solid color-mix(in oklab, CanvasText 30%, transparent);
+  background: Canvas;
+  color: CanvasText;
+}
+.compose button[type="submit"] {
+  flex: 1;
+}
+.hidden,
+.choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.thumbs {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 0.6rem;
+}
+.thumbs li {
+  position: relative;
+  font-size: 0.8rem;
+}
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: start;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: color-mix(in oklab, Canvas 85%, CanvasText);
+}
+.frame img,
+.frame video {
+  position: absolute;
+  inset: -1px; /* past the edge, so rounding never shows the background */
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  object-fit: cover;
+}
+.noview {
+  display: block;
+  padding: 2.4rem 0.4rem 0.4rem;
+  overflow-wrap: anywhere;
+}
+.play {
+  position: absolute;
+  inset-block-end: 0.4rem;
+  inset-inline-start: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.7);
+  color: white;
+}
+.thumbs .remove,
+.thumbs .lock {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: start end;
+  width: 2.75rem; /* a full touch target around a small mark */
+  height: 2.75rem;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+}
+.thumbs .remove span,
+.thumbs .lock svg {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.75);
+  color: white;
+}
+.thumbs :is(.remove, .lock):hover:not(:disabled) {
+  box-shadow: none;
+}
+.thumbs progress {
+  width: 100%;
+  accent-color: #2e7d32;
+}
+.state {
+  display: block;
+  margin-top: 0.3rem;
+}
+.thumbs .failed .state {
+  color: color-mix(in oklab, CanvasText 40%, red);
+}
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  margin: auto auto 0;
+  border: 0;
+  border-radius: 1rem 1rem 0 0;
+  padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+}
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(0 0 0 / 0.5);
+}
+.sheet > * {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.6rem;
+  min-height: 3rem;
+}
+.choice {
+  position: relative;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid color-mix(in oklab, CanvasText 30%, transparent);
+  background: color-mix(in oklab, Canvas 90%, CanvasText);
+  text-align: center;
+}
+.choice:has(:focus-visible) {
+  outline: 2px solid CanvasText;
+  outline-offset: 2px;
+}
+.viewer {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: black;
+  color: white;
+}
+.viewer[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 1fr; /* Close in its own bar, then the media */
+}
+.viewer img,
+.viewer video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.viewer p {
+  padding: 1rem;
+}
+.bar {
+  order: -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: max(0.5rem, env(safe-area-inset-top)) 0.75rem 0.5rem;
+}
+.viewer button {
+  min-height: 2.75rem;
+  border-color: rgb(255 255 255 / 0.5);
+  background: #333;
+  color: white;
+}
+.viewer button:focus-visible {
+  outline-color: white;
+}
+.thumbs .lock {
+  inset-inline: 0 auto;
+  place-items: start;
+}
+.thumbs .lock svg {
+  box-sizing: border-box;
+  padding: 0.25rem;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+[aria-pressed="true"] rect {
+  fill: currentColor;
+}
+.thumbs .lock[aria-pressed="true"] svg {
+  background: #ffd54a;
+  color: black;
+}
+.viewer button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  vertical-align: -0.2rem;
+}
+.viewer button[aria-pressed="true"] {
+  background: #ffd54a;
+  color: black;
+}
+.thumbs li:has(.lock[aria-pressed="true"]) .frame {
+  outline: 3px solid #ffd54a;
+}
+section h2 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0;
+}
+progress {
+  inline-size: 100%;
+  accent-color: CanvasText;
+}
+.golive {
+  display: block;
+  width: 100%;
+  min-height: 4rem;
+  margin-block: 0.75rem;
+  font-size: 1.15rem;
+  border-color: #1f8a4c;
+  background: color-mix(in oklab, Canvas 62%, #1f8a4c);
+  font-weight: 600;
+}

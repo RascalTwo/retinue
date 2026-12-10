@@ -1,0 +1,69 @@
+[project]
+name = "steno"
+version = "0.0.0"
+description = "A deterministic transcription catalog. See docs/DESIGN.md."
+requires-python = ">=3.12"
+# steno.py and the steno/ package are pure stdlib on purpose: launchd runs steno.py with
+# the system interpreter, no venv. Only the speaker pass (steno/speakers.py) needs these,
+# imported lazily.
+dependencies = []
+
+[project.optional-dependencies]
+# sherpa-onnx-core is named because sherpa-onnx's cp312/313 wheels omit it from their
+# metadata while its cp314 wheel (which needs its libonnxruntime) declares it.
+speakers = ["numpy", "sherpa-onnx", "sherpa-onnx-core"]
+# `steno ui` only: the HTTP API over the same library. Imported by cmd_ui alone.
+ui = ["fastapi", "uvicorn"]
+
+[dependency-groups]
+# The speakers and ui extras are repeated here so tests and pyright see the real modules.
+dev = ["pytest", "coverage", "ruff", "pyright", "numpy", "sherpa-onnx",
+       "sherpa-onnx-core", "fastapi", "uvicorn", "httpx2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "experiments/*", ".venv/*"]
+# Measure python subprocesses too (coverage >= 7.10), so any test that shells out
+# to steno.py counts toward the number rather than silently not.
+patch = ["subprocess"]
+parallel = true
+
+[tool.coverage.report]
+# Ratchet, never lowered: 42.15% on 2026-09-25, 63.23% after the steno/ library split,
+# 65.37% with the HTTP API, 71% with speaker provenance merged in, 73% with clips,
+# 75% with review sessions, 77% all merged, 78% with recordings/search/transcript
+# (steno.py + steno/; speakers.py's model-bound code is most of what is left), 84% with the
+# label overlay, 87% with housekeeping in the UI and the capture watchdog (since removed), 89% after their
+# review fixes; steno/ alone has
+# its own floor in ./check.
+fail_under = 90
+
+[tool.ruff]
+extend-exclude = ["experiments"]
+# The PC's daemon runs C:\Python312: nothing newer than 3.12 on any path it loads.
+target-version = "py312"
+
+[tool.ruff.lint]
+# ruff 0.16's default set, minus rules that would churn working code for no bug:
+ignore = [
+    "PLW1510",  # subprocess.run without check=: callers read returncode deliberately
+    "BLE001",   # blind except: the daemon must survive any one file's failure
+    "S110",     # try/except/pass: same, best-effort cleanup paths
+    "I001",     # import sorting: pure reorder churn
+    "C408",     # dict() vs literal: style
+    "FURB188",  # removesuffix: style
+    "ISC004",   # implicit concat in a tuple: intended, message text split over lines
+    "EXE001",   # shebang without +x: files are run as `python3 file.py`
+    "RUF100",   # `noqa: E402` kept: sys.path is set before those imports on purpose
+]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+pythonVersion = "3.12"
+exclude = ["experiments", ".venv"]

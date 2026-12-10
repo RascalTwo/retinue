@@ -1,0 +1,44 @@
+// Every category on except style (oxfmt owns style). Each rule that's off says why: the first block is
+// viz's OFF_RULES (ai-setup skills/viz/lib/lint/config.ts) verbatim, the second is this app's own.
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react", "jsx-a11y"],
+  "categories": { "correctness": "error", "suspicious": "error", "perf": "error", "pedantic": "error", "restriction": "error" },
+  "env": { "browser": true, "node": true, "es2024": true },
+  "ignorePatterns": ["dist", "dist-server", "public"],
+  "rules": {
+    "max-lines-per-function": ["error", { "max": 200, "skipBlankLines": true, "skipComments": true }],
+    "max-lines": ["error", { "max": 1200, "skipBlankLines": true, "skipComments": true }],
+    "oxc/no-async-await": "off", // our ES2024 target supports async/await natively
+    "oxc/no-optional-chaining": "off", // our ES2024 target supports optional chaining natively
+    "oxc/no-rest-spread-properties": "off", // our ES2024 target supports rest and spread natively
+    "no-undefined": "off", // TypeScript produces undefined; it is tested explicitly with ===
+    "unicorn/no-array-for-each": "off", // taste
+    "no-plusplus": "off", // idiomatic
+    "unicorn/consistent-function-scoping": "off", // a local helper beside its use is clearer
+    "no-use-before-define": "off", // tsc already catches the real cases (TS2448)
+    "typescript/explicit-function-return-type": "off", // TypeScript infers it; exports are held by explicit-module-boundary-types
+    "no-inline-comments": "off", // a trailing note is often the clearest place for it
+    "no-negated-condition": "off", // taste
+    "unicorn/no-negated-condition": "off", // taste
+    "no-console": "off", // the server reports its start and bad settings on stdout, the NAS journal
+    "typescript/prefer-readonly-parameter-types": "off", // DOM, Hono context and Request types are mutable by design
+    "typescript/no-confusing-void-expression": "off", // braces-only style change
+    "typescript/strict-boolean-expressions": "off", // borderline: most hits are the everyday a || b idiom (revisit)
+
+    "react/react-in-jsx-scope": "off", // React 19's automatic JSX runtime needs no React in scope
+    "react/jsx-filename-extension": "off", // .tsx is the extension; the rule only knows .jsx
+    "react/jsx-no-literals": "off", // one-language personal app: no i18n layer to route strings through
+    "react/no-multi-comp": "off", // App, its secret form and its phase line are one screen; splitting files adds nothing
+    "no-void": "off", // `void promise` marks a deliberately unawaited call in an event handler
+    "eslint/no-void": "off", // same
+    "typescript/promise-function-async": "off", // the promise wrappers return new Promise(...) on purpose: callback APIs
+    "no-promise-executor-return": "off", // the wrappers resolve with the callback's value, which is the point
+    "import/no-relative-parent-imports": "off", // the page shares the watch app's client and quiet detector by path (Q5)
+    "import/no-unassigned-import": "off", // the stylesheet import is Vite's way to load CSS
+    "unicorn/no-process-exit": "off", // a bad setting at startup must stop the server, naming it
+    "no-await-in-loop": "off", // waiting for an answer polls one request at a time, on purpose
+    "default-case": "off", // a switch over a union is held exhaustive by typescript/switch-exhaustiveness-check, which a default would defeat
+    "react/no-array-index-key": "off" // history rows can repeat the same text and minute; the index keeps keys unique
+  }
+}

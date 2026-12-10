@@ -1,0 +1,41 @@
+--- a/nas-apps/concierge/Caddyfile
++++ b/nas-apps/concierge/Caddyfile
+@@ -32,6 +32,38 @@
+ 	handle @api {
+ 		respond "Refused" 401
+ 	}
++	# Live: the socket goes straight to live.py on the PC, not through Hono. Both blocks sit before @page,
++	# which would otherwise answer any GET (a socket included) with no secret check at all.
++	@liveticket {
++		method POST
++		path /live/ticket
++		header Authorization "Bearer {$VOICE_SECRET}"
++	}
++	handle @liveticket {
++		reverse_proxy {$LIVE_UPSTREAM} {
++			transport http {
++				dial_timeout 5s
++			}
++		}
++	}
++	# A ticket can't be checked here: live.py pops it before the upgrade and refuses with 401.
++	@livews {
++		method GET
++		path /live/ws
++		header Connection *pgrade*
++		header Upgrade websocket
++		query t=*
++	}
++	handle @livews {
++		reverse_proxy {$LIVE_UPSTREAM} {
++			transport http {
++				dial_timeout 5s
++			}
++		}
++	}
++	handle /live/* {
++		respond "Refused" 401
++	}
+ 	@page method GET HEAD
+ 	handle @page {
+ 		reverse_proxy app:3000

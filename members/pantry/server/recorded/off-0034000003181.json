@@ -1,0 +1,25 @@
+{
+  "code": "0034000003181",
+  "errors": [],
+  "product": {
+    "brands": "Hershey's",
+    "categories_tags": [
+      "en:beverages-and-beverages-preparations",
+      "en:beverages",
+      "en:beverage-preparations",
+      "en:sweeteners",
+      "en:syrups",
+      "en:simple-syrups",
+      "en:flavoured-syrups",
+      "en:strawberry-syrups"
+    ],
+    "code": "0034000003181",
+    "image_front_url": "https://images.openfoodfacts.org/images/products/003/400/000/3181/front_en.9.400.jpg",
+    "packaging_shapes_tags": [],
+    "product_name": "Strawberry syrup",
+    "quantity": "623 g"
+  },
+  "result": { "id": "product_found", "lc_name": "Product found", "name": "Product found" },
+  "status": "success",
+  "warnings": []
+}

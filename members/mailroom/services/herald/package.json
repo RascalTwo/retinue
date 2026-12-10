@@ -1,0 +1,15 @@
+{
+  "name": "@r2/herald",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@discordjs/rest": "^2.6.3",
+    "@opentelemetry/api": "^1.9.1",
+    "@r2/contracts": "*",
+    "@r2/observability": "*",
+    "discord-api-types": "^0.38.53",
+    "ollama": "^0.6.3",
+    "postal-mime": "^2.7.6",
+    "zod": "^4.4.3"
+  }
+}

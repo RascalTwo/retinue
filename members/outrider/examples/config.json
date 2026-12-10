@@ -1,0 +1,6 @@
+{
+  "timezone": "America/Los_Angeles",
+  "offices": {
+    "Eastside Office": {"name": "Eastside Office (made-up sample)", "route": "seattle"}
+  }
+}

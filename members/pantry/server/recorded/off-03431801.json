@@ -1,0 +1,26 @@
+{
+  "code": "03431801",
+  "errors": [],
+  "product": {
+    "brands": "Hershey's, The Hershey Company",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:fruits-and-vegetables-based-foods",
+      "en:condiments",
+      "en:fruits-based-foods",
+      "en:sauces",
+      "en:dessert-sauces",
+      "en:fruits-coulis",
+      "en:strawberry-coulis"
+    ],
+    "code": "03431801",
+    "image_front_url": "https://images.openfoodfacts.org/images/products/000/000/343/1801/front_en.45.400.jpg",
+    "packaging_shapes_tags": ["en:bottle", "en:bottle-cap", "en:wrapper"],
+    "product_name": "Hershey's Syrup Delicious Strawberry Flavor",
+    "quantity": "22 oz, 623 g"
+  },
+  "result": { "id": "product_found", "lc_name": "Product found", "name": "Product found" },
+  "status": "success",
+  "warnings": []
+}

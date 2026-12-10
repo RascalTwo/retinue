@@ -1,0 +1,51 @@
+__pycache__/
+*.pyc
+
+# Machine-local sweep scratch: pending/absent bookkeeping, rebuildable.
+.steno-state.json
+
+# `steno retry` drops this for the next sweep to consume. Machine-local, because the
+# failure ledger it clears is machine-local too.
+.steno.retry
+# ...and the sentinel a sweep has taken to read (renamed first, so a new ask survives).
+.steno.retry.taken
+# The lock around this machine's hash index (the sweep and `steno ui` both rewrite it).
+.steno-hashes.lock
+
+# `steno gear` - each stage's gear is per machine: a laptop and a desktop want different
+# ones. `.steno.turbo` is the single gear it replaced, still read until the first `steno gear`.
+.steno.gears
+.steno.turbo
+
+# Daemon output, and the plist/XML that `steno install` generates with real paths.
+daemon/sweep.log
+daemon/sync.log
+daemon/*.generated.xml
+
+# `steno first` nominates recordings for the next sweep. Absolute paths, so
+# machine-local — a path that means something here means nothing on the PC.
+.steno.priority
+
+# Left behind by the deleted `steno speakers-review` (an HTML page plus wav clips cut from
+# the media). Still ignored so an old checkout's copy is never committed; safe to delete.
+review/
+
+# Per-machine config. The FILENAME is the machine's hostname and the contents are
+# absolute paths, a real speaker name and the peer's tailnet address - so these are
+# machine-local by nature, not just by convention. `example.json` documents the keys;
+# `steno` tells you the exact path it wanted if yours is missing.
+config/*.json
+!config/example.json
+
+# OG cards clipped from the page itself by `viz verify --og`. Generated, and the
+# deploy reads viz-pages off disk, so it never needs to be tracked.
+*.auto.png
+
+# uv dev environment and coverage data (./check).
+.venv/
+.coverage
+.coverage.*
+
+# `steno embed` (recall sync): its output, and the lock that keeps it to one copy.
+daemon/embed.log
+.steno-embed-*.lock

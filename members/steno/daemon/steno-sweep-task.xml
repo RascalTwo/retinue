@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- Template. `steno install` substitutes {python}, {steno}, {repo} and registers
+     it with schtasks. Windows has no systemd outside WSL, so this is the Task
+     Scheduler equivalent of the launchd plist.
+
+     MultipleInstancesPolicy=IgnoreNew is the concurrency-1 rule: a sweep that
+     runs longer than the 60s interval simply keeps running, and the next tick
+     is skipped rather than overlapping. -->
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>steno sweep - find new recordings and transcribe them</Description>
+    <URI>\steno-sweep</URI>
+  </RegistrationInfo>
+  <!-- Two triggers on purpose. A LogonTrigger alone begins its repetition only
+       when a logon event fires, so a task registered from an existing session
+       sits at State=Ready with an empty NextRunTime and never runs - the same
+       "installed cleanly and nothing happened" trap the launchd agent hit. The
+       TimeTrigger's start boundary is deliberately in the past, so with
+       StartWhenAvailable the first sweep lands within a minute of install. -->
+  <!-- Hourly, not every minute, and only on Windows. New recordings rarely land
+       on the PC - it is the bulk worker, not where capture happens. The interval
+       is only how long an IDLE daemon waits before noticing a new file; it does
+       not affect throughput, because one sweep processes the entire ready queue
+       before returning. It also stops the daemon re-walking two USB roots
+       (~33 s of every 60 s) for nothing. The Mac stays at 60 s, where recordings
+       actually appear and are wanted immediately. -->
+  <Triggers>
+    <TimeTrigger>
+      <Enabled>true</Enabled>
+      <StartBoundary>2020-01-01T00:00:00</StartBoundary>
+      <Repetition>
+        <Interval>PT1H</Interval>
+        <StopAtDurationEnd>false</StopAtDurationEnd>
+      </Repetition>
+    </TimeTrigger>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+      <Repetition>
+        <Interval>PT1H</Interval>
+        <StopAtDurationEnd>false</StopAtDurationEnd>
+      </Repetition>
+    </LogonTrigger>
+  </Triggers>
+  <!-- S4U ("run whether the user is logged on or not", no stored password) rather
+       than InteractiveToken. InteractiveToken runs the task on the interactive
+       desktop, so cmd.exe paints a real console window every single tick - a
+       visible flash every 5 minutes for the sync and every hour for the sweep.
+       S4U runs it in a non-interactive session with no window at all. Note that
+       <Hidden> does NOT do this: it hides the task in the Task Scheduler UI, not
+       the window. Safe here because every path these tasks touch is local disk,
+       and the outbound SSH that drives the peer reads a plaintext key file
+       rather than the credential vault, which an S4U token could not unlock. -->
+  <Principals>
+    <Principal id="Author">
+      <UserId>{user}</UserId>
+      <LogonType>S4U</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>true</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>true</StopIfGoingOnBatteries>
+    <AllowHardTerminate>false</AllowHardTerminate>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <Enabled>true</Enabled>
+    <Hidden>false</Hidden>
+    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+    <Priority>7</Priority>
+  </Settings>
+  <!-- Routed through cmd.exe purely to get the redirection launchd gives the Mac
+       for free via StandardOutPath. Task Scheduler's Exec cannot redirect, so
+       without this every [steno] line - and any traceback - is discarded and a
+       broken sweep on the PC looks exactly like a working one. -->
+  <Actions Context="Author">
+    <Exec>
+      <Command>cmd.exe</Command>
+      <Arguments>/c "set STENO_DATA={data}&amp;&amp; "{python}" "{steno}" sweep &gt;&gt; "{repo}\daemon\sweep.log" 2&gt;&amp;1"</Arguments>
+      <WorkingDirectory>{repo}</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

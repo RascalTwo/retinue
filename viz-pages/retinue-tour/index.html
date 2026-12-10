@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The retinue tour</title>
+    <!-- Publish posture — the SOLE source of truth for viz publish. Default "local" = stays
+     on this machine, never published. Change to "public" (open web) or "private"
+     (magic-link sealed) ONLY when you intend to share this viz. -->
+    <meta name="viz:uid" content="v-e06489126767" />
+    <meta name="viz:posture" content="public" />
+    <meta name="viz:listed" content="listed" />
+    <meta name="viz:title" content="The retinue tour" />
+    <meta
+      name="viz:description"
+      content="A clickable map of sixteen small services that work on one person's behalf: where each runs, who it talks to, and how the repo is published."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/_kit/viz-kit.css" />
+    <style>
+      :root {
+        --bg0: #08090d;
+        --panel: rgba(17, 20, 28, 0.86);
+        --ink: #f5f7fb;
+        --muted2: #b4bfd2;
+        --line: rgba(255, 255, 255, 0.15);
+        --amber: #f6bd60;
+        --mint: #84dcc6;
+        --rose: #ff6b8b;
+        --blue: #70a1ff;
+        --violet: #b28dff;
+        --active: #f6bd60;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 0%, rgba(246, 189, 96, 0.12), transparent 32%),
+          radial-gradient(circle at 88% 6%, rgba(112, 161, 255, 0.1), transparent 28%),
+          linear-gradient(135deg, var(--bg0), #101116 46%, #141018);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      a {
+        color: var(--blue);
+      }
+
+      code {
+        padding: 0.08em 0.34em;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.07);
+        color: #eef3ff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+      }
+
+      .shell {
+        width: min(1600px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 26px 0 40px;
+      }
+
+      .viz-header {
+        padding: 0 0 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .viz-header h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 4.2rem);
+        line-height: 0.98;
+      }
+
+      .viz-header h1 em {
+        color: var(--amber);
+        font-style: normal;
+      }
+
+      .viz-header .sub {
+        max-width: 980px;
+        margin-top: 12px;
+        color: var(--muted2);
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .stat {
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.045);
+        color: var(--muted2);
+        font-size: 0.9rem;
+      }
+
+      .stat b {
+        color: var(--ink);
+        font-size: 1.05rem;
+      }
+
+      .doors {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .door {
+        display: block;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--door, var(--amber));
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .door:hover,
+      .door:focus-visible {
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .door strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .door span {
+        color: var(--muted2);
+        font-size: 0.88rem;
+        line-height: 1.4;
+      }
+
+      .chapter-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 10px 0;
+        background: #0b0c11;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .chapter-nav a {
+        flex: none;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted2);
+        font-size: 0.88rem;
+        text-decoration: none;
+      }
+
+      .chapter-nav a.on,
+      .chapter-nav a:hover {
+        color: #12151b;
+        background: var(--amber);
+      }
+
+      section.chapter {
+        margin-top: 30px;
+        scroll-margin-top: 60px;
+      }
+
+      section.chapter > h2 {
+        margin: 0 0 4px;
+        font-size: 1.5rem;
+      }
+
+      .lede {
+        max-width: 900px;
+        margin: 0 0 14px;
+        color: var(--muted2);
+        line-height: 1.55;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+
+      .map-panel,
+      .detail-panel,
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+        box-shadow: 0 18px 60px rgba(0, 0, 0, 0.32);
+      }
+
+      .map-panel {
+        padding: 14px;
+        min-width: 0;
+      }
+
+      /* On a phone the map scrolls sideways: a fade at the right edge says there is more. */
+      @media (max-width: 760px) {
+        .map-panel {
+          position: relative;
+        }
+        .map-panel::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: 28px;
+          pointer-events: none;
+          background: linear-gradient(to right, transparent, #0b0d13);
+        }
+      }
+
+      .map-wrap {
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        background: rgba(3, 5, 9, 0.4);
+      }
+
+      .map-hint {
+        display: none;
+        margin: 6px 0 0;
+        color: var(--muted2);
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 760px) {
+        .map-hint {
+          display: block;
+        }
+      }
+
+      .map-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .zone {
+        stroke: rgba(255, 255, 255, 0.12);
+      }
+
+      .zone-title {
+        fill: #e6ecf8;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        paint-order: stroke;
+        stroke: #0b0d13;
+        stroke-width: 5px;
+        stroke-linejoin: round;
+      }
+
+      .zone-note {
+        fill: #b4bfd2;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .edge {
+        fill: none;
+        stroke-width: 2;
+        transition:
+          opacity 0.25s,
+          stroke-width 0.25s;
+      }
+
+      .edge.call {
+        stroke-dasharray: 7 5;
+      }
+
+      .edge.ssh {
+        stroke-dasharray: 2 5;
+        stroke-linecap: round;
+        stroke-width: 3;
+      }
+
+      .edge-label {
+        fill: #e3e9f5;
+        font-size: 12px;
+        paint-order: stroke;
+        stroke: #0b0d13;
+        stroke-width: 4px;
+        stroke-linejoin: round;
+        pointer-events: none;
+      }
+
+      .node {
+        cursor: pointer;
+        transition: opacity 0.25s;
+      }
+
+      .node-button {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .node-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        padding: 5px 5px 5px 8px;
+        border: 1px solid color-mix(in srgb, var(--k) 55%, transparent);
+        border-left: 5px solid var(--k);
+        border-radius: 8px;
+        background: #12161f;
+        transition:
+          box-shadow 0.2s,
+          background 0.2s;
+      }
+
+      .node-card.ghost {
+        border-style: dashed;
+        border-left-style: solid;
+        background: rgba(18, 22, 31, 0.6);
+      }
+
+      .node-card.both {
+        box-shadow:
+          inset 0 0 0 1px rgba(246, 189, 96, 0.25),
+          4px 4px 0 -1px #1b2030,
+          4px 4px 0 0 rgba(246, 189, 96, 0.35);
+      }
+
+      .node-card.sel {
+        background: #1d2433;
+        box-shadow: 0 0 0 2px var(--k);
+      }
+
+      .node-name {
+        font-size: 12.5px;
+        font-weight: 800;
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+      }
+
+      .node-name.long {
+        font-size: 10px;
+      }
+
+      .node-tag {
+        margin-top: 2px;
+        color: var(--muted2);
+        font-size: 11.5px;
+        line-height: 1.2;
+      }
+
+      .dim {
+        opacity: 0.16;
+      }
+
+      .seen {
+        opacity: 0.6;
+      }
+
+      .detail-panel {
+        padding: 16px;
+      }
+
+      .detail-panel h3 {
+        margin: 0;
+        font-size: 1.35rem;
+        overflow-wrap: anywhere;
+      }
+
+      .kind-chip {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        color: #12151b;
+        background: var(--k);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .where {
+        margin: 4px 0 10px;
+        color: var(--muted2);
+        font-size: 0.9rem;
+      }
+
+      .facet {
+        margin: 12px 0 0;
+      }
+
+      .facet h4 {
+        margin: 0 0 3px;
+        color: var(--k);
+        font-size: 0.74rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .facet p {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .links button,
+      .links a {
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.05);
+        font-size: 0.82rem;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .links button:hover,
+      .links a:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .legend-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 10px;
+        color: var(--muted2);
+        font-size: 0.82rem;
+      }
+
+      .legend-line svg {
+        vertical-align: middle;
+      }
+
+      /* ---- rules ---- */
+      .rules {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 12px;
+      }
+
+      .rule {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--c);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .rule h3 {
+        margin: 0 0 6px;
+        font-size: 1.02rem;
+      }
+
+      .rule p {
+        margin: 0;
+        color: #d3dbea;
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      footer {
+        margin-top: 34px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--muted2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 2px;
+      }
+
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .chapter-nav a {
+          padding: 5px 10px;
+          font-size: 0.82rem;
+        }
+
+        .map-wrap {
+          overflow-x: auto;
+        }
+
+        .map-svg {
+          min-width: 820px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="viz-header">
+        <h1>The <em>retinue</em> tour</h1>
+        <div class="sub">
+          A retinue is a body of attendants, each with one job, serving one person. This is mine:
+          sixteen small services that run on a Mac, a home PC, a NAS, and a phone and watch, and
+          work on my behalf. The map below puts each one where it really runs. Click any box.
+        </div>
+        <div class="stats" aria-label="The retinue in numbers">
+          <span class="stat"><b>16</b> members</span>
+          <span class="stat"><b>4</b> places they run</span>
+          <span class="stat"><b>1</b> repo, not a monorepo</span>
+          <span class="stat"><b>MIT</b> licensed</span>
+        </div>
+        <div class="doors" aria-label="Where to start">
+          <a class="door" href="#map" style="--door: var(--amber)">
+            <strong>Show me the map</strong>
+            <span>Every member by where it runs, with the line between any two that talk.</span>
+          </a>
+          <a class="door" href="#rules" style="--door: var(--rose)">
+            <strong>Why is it built this way?</strong>
+            <span
+              >The handful of rules that decide what counts as a member and where each piece
+              lives.</span
+            >
+          </a>
+          <a
+            class="door"
+            href="https://rascaltwo.github.io/ai-setup/rascal-ai-setup-tour/"
+            style="--door: var(--blue)"
+          >
+            <strong>The sibling: ai-setup</strong>
+            <span>The agent rules and skills these members lean on, with its own tour.</span>
+          </a>
+        </div>
+      </header>
+
+      <nav class="chapter-nav" aria-label="Chapters">
+        <a href="#map">The map</a>
+        <a href="#rules">Rules</a>
+      </nav>
+
+      <section class="chapter" id="map" aria-labelledby="mapTitle">
+        <h2 id="mapTitle">Sixteen members, four places</h2>
+        <p class="lede">
+          Rows are machines. Colour is the kind of job. A solid line carries data, a dashed one a
+          call, a dotted one ssh. Dashed boxes are devices and services the members use but are not
+          themselves members. Click a box for its card.
+        </p>
+        <div class="layout">
+          <div class="map-panel">
+            <p class="map-hint">Swipe the map sideways to see all of it.</p>
+            <div class="map-wrap">
+              <svg
+                id="map-svg"
+                class="map-svg"
+                viewBox="0 0 1042 790"
+                role="img"
+                aria-label="Map of the sixteen members by machine"
+              >
+                <defs id="defs"></defs>
+                <g id="zones"></g>
+                <g id="edges"></g>
+                <g id="stubs"></g>
+                <g id="nodes"></g>
+                <g id="captions"></g>
+              </svg>
+            </div>
+            <div class="legend-line" aria-label="Line styles">
+              <span
+                ><svg width="34" height="8">
+                  <line x1="0" y1="4" x2="34" y2="4" stroke="#cdd6e8" stroke-width="2" />
+                </svg>
+                data</span
+              >
+              <span
+                ><svg width="34" height="8">
+                  <line
+                    x1="0"
+                    y1="4"
+                    x2="34"
+                    y2="4"
+                    stroke="#cdd6e8"
+                    stroke-width="2"
+                    stroke-dasharray="7 5"
+                  />
+                </svg>
+                a call or a trigger</span
+              >
+              <span
+                ><svg width="34" height="8">
+                  <line
+                    x1="0"
+                    y1="4"
+                    x2="34"
+                    y2="4"
+                    stroke="#cdd6e8"
+                    stroke-width="3"
+                    stroke-dasharray="2 5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                over ssh</span
+              >
+              <span>A shadow behind a box means the same code runs on both machines.</span>
+            </div>
+          </div>
+
+          <aside class="detail-panel" aria-live="polite">
+            <div id="detail"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="chapter" id="rules" aria-labelledby="rulesTitle">
+        <h2 id="rulesTitle">Why it is built this way</h2>
+        <p class="lede">
+          The few rules that keep sixteen independent things feeling like one place.
+        </p>
+        <div class="rules" id="rulesGrid"></div>
+      </section>
+
+      <footer>
+        Source and README:
+        <a href="https://github.com/RascalTwo/retinue" rel="noopener"
+          >github.com/RascalTwo/retinue</a
+        >
+        (MIT). The setup these members run alongside:
+        <a href="https://github.com/RascalTwo/ai-setup" rel="noopener"
+          >github.com/RascalTwo/ai-setup</a
+        >
+        and its
+        <a href="https://rascaltwo.github.io/ai-setup/rascal-ai-setup-tour/" rel="noopener">tour</a
+        >.
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

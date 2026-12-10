@@ -1,0 +1,12 @@
+# All members are merged in. This list is empty on purpose - a member merges with
+# `git subtree add`, history and all, and its own .git is deleted afterwards
+# because its commits already live here.
+#
+# If a member is ever staged here before merging, IGNORE IT UNTIL IT IS MERGED.
+# A directory containing .git that is not ignored gets recorded as a bare gitlink:
+# the parent stores only the child's SHA with none of the submodule config, so a
+# fresh clone yields an EMPTY directory that looks tracked.
+
+# OG cards clipped from the page itself by `viz verify --og`. Generated.
+*.auto.png
+__pycache__/

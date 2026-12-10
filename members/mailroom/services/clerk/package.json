@@ -1,0 +1,12 @@
+{
+  "name": "@r2/clerk",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.1",
+    "@r2/contracts": "*",
+    "@r2/observability": "*",
+    "ollama": "^0.6.3",
+    "zod": "^4.4.3"
+  }
+}

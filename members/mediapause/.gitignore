@@ -1,0 +1,15 @@
+# Build outputs - rebuild with the commands in README.md
+mac/mediapause
+mac/MediaPause.app/
+shim/*.dylib
+
+# Runtime
+mediapause.log
+windows/mediapause.log
+
+# Holds the shared peer token - copy config.example.json and fill it in
+config.json
+windows/config.json
+
+# macOS junk
+.DS_Store

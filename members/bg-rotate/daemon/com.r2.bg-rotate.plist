@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Render {app} and {state} per Mac before loading; see ../README.md.
+     launchd opens bg-rotate.app rather than running rotate.sh: macOS grants an app, not /bin/sh,
+     access to other apps' data, which the Meet target (in Chrome's folder) needs. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.r2.bg-rotate</string>
+  <key>ProgramArguments</key>
+  <array><string>/usr/bin/open</string><string>-g</string><string>-j</string><string>-W</string><string>{app}</string></array>
+  <!-- 06:00 Monday to Friday, and at login. A run missed asleep fires once on wake; rotate.sh skips a second run the same day. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>StandardErrorPath</key><string>{state}/launchd.err</string>
+</dict>
+</plist>

@@ -1,0 +1,28 @@
+{
+  "code": "0024100104437",
+  "errors": [],
+  "product": {
+    "brands": "Cheez-It",
+    "categories_tags": [
+      "en:snacks",
+      "en:salty-snacks",
+      "en:appetizers",
+      "en:biscuits-and-crackers",
+      "en:crackers-appetizers"
+    ],
+    "code": "0024100104437",
+    "image_front_url": "https://images.openfoodfacts.org/images/products/002/410/010/4437/front_en.49.400.jpg",
+    "packaging_shapes_tags": ["en:bag-in-box", "en:box"],
+    "product_name": "Cheez-It Extra Toasty Original Baked Snack Crackers",
+    "quantity": "12.4 Oz"
+  },
+  "result": { "id": "product_found", "lc_name": "Product found", "name": "Product found" },
+  "status": "success_with_warnings",
+  "warnings": [
+    {
+      "field": { "id": "code", "value": "0024100104437" },
+      "impact": { "id": "none", "lc_name": "None", "name": "None" },
+      "message": { "id": "different_normalized_product_code", "lc_name": "", "name": "" }
+    }
+  ]
+}

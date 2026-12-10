@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  __REPO__ and __NODE__ are substituted by install.sh. Do not install this file directly.
+
+  `node` is not on launchd's default PATH, so it is named absolutely. WorkingDirectory must be the
+  repo root: QUEUE_ROOT and STEWARD_DB default to the relative `queue` and `data/steward.sqlite`,
+  and `--env-file=.env` is read from it — that is where the Gmail credentials come from. Strict, so
+  a missing `.env` stops the service instead of starting it with no credentials.
+
+  PATH is set for the same reason one level down: the Outlook source spawns `npx @playwright/mcp`,
+  and npx is wherever the machine's node lives — under nvm here, which launchd's default PATH
+  (/usr/bin:/bin:/usr/sbin:/sbin) knows nothing about. Without it the browser source reports itself
+  down forever while the Gmail mailboxes carry on, which is exactly what happened the first time
+  this ran for real.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.r2.mailroom.steward</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__NODE__</string>
+    <string>--env-file=.env</string>
+    <string>services/steward/src/main.ts</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>__NODE_BIN__:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- The loop never exits on purpose, so any exit is a failure and always warrants a restart. -->
+  <key>KeepAlive</key>
+  <true/>
+
+  <!--
+    main.ts exits 1 on a fatal, which for a dead refresh token is fatal on every attempt. The
+    default 10s throttle would restart it six times a minute forever; a minute matches the poll
+    interval and keeps the log readable.
+  -->
+  <key>ThrottleInterval</key>
+  <integer>60</integer>
+
+  <!-- One file: log.ts emits JSON lines on stdout, and an uncaught throw belongs in the same order. -->
+  <key>StandardOutPath</key>
+  <string>__LOGS__/steward.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOGS__/steward.log</string>
+</dict>
+</plist>

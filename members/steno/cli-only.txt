@@ -1,0 +1,9 @@
+# CLI commands that deliberately have no API route: `name  reason`.
+capture          probes one media file with ffmpeg on demand (seconds of work); the sweep stores the result on every record, which the UI shows
+install          writes launchd/Task Scheduler definitions; a one-off, per-machine setup act
+merge            a stub that only exits; nothing to expose until it does something
+reindex          rebuilds derived hash data; a repair step, not something to click
+sweep            only the scheduler transcribes (DESIGN.md, concurrency 1); a UI sweep would race it
+sync             the PC drives sync over SSH on a schedule; a stalled network call must not tie up the UI
+ui               it is the server
+embed            syncs the search-by-meaning store; the sweep starts it, and a backfill runs for hours

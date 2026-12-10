@@ -1,0 +1,29 @@
+{
+  "name": "mailroom",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "contracts",
+    "observability",
+    "services/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --build",
+    "lint": "eslint .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:fast": "vitest run --exclude '**/*.live.test.ts'"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.7",
+    "@types/node": "^24.19.2",
+    "eslint": "^10.8.1",
+    "happy-dom": "^20.11.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.66.0",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

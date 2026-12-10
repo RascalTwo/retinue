@@ -1,0 +1,13 @@
+{
+  "name": "@r2/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./spool": "./src/spool.ts",
+    "./serve": "./src/serve.ts"
+  },
+  "dependencies": {
+    "zod": "^4.1.13"
+  }
+}

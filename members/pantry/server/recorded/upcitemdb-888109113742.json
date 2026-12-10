@@ -1,0 +1,41 @@
+{
+  "code": "OK",
+  "total": 1,
+  "offset": 0,
+  "items": [
+    {
+      "ean": "0888109113742",
+      "title": "CHERRY CHEESE DANISH",
+      "description": "INGREDIENTS: ENRICHED FLOUR (WHEAT FLOUR, MALTED BARLEY FLOUR, NIACIN, FERROUS SULFATE OR REDUCED IRON, THIAMINE MONONITRATE, RIBOFLAVIN, FOLIC ACID), WATER, SUGAR, PALM OIL, CONTAINS 2% OR LESS: YEAST, CREAM CHEESE (CULTURED MILK AND CREAM), MONO AND DIGLYCERIDES, CORN SYRUP, CORNSTARCH, WHEY, SALT, DEXTROSE, CHERRY, MODIFIED CORNSTARCH, SOYBEAN OIL, CALCIUM CARBONATE, NATURAL AND ARTIFICIAL FLAVOR, MINERAL OIL, EGG WHITE, GUAR GUM, SODIUM STEAROYL LACTYLATE, CITRIC ACID, SOY LECITHIN, CALCIUM SULFATE, LACTOSE, CALCIUM CASEINATE, ASCORBIC ACID, SODIUM ACID PYROPHOSPHATE, EGG, BAKING SODA, CELLULOSE GEL, CELLULOSE GUM, SODIUM CITRATE, PRESERVATIVE (CALCIUM PROPIONATE, SODIUM PROPIONATE, SORBIC ACID, POTASSIUM SORBATE, SODIUM BENZOATE), AGAR, FUMARIC ACID, ENZYMES, SODIUM HEXAMETAPHOSPHATE, LACTIC ACID, COLOR (BETA CAROTENE, TITANIUM DIOXIDE, RED 40, BLUE 1), LOCUST BEAN GUM, XANTHAN GUM, PECTIN, CARRAGEENAN, VITAMIN A PALMITATE, DISODIUM PHOSPHATE.",
+      "upc": "888109113742",
+      "brand": "Hostess",
+      "model": "78716526",
+      "color": "",
+      "size": "",
+      "dimension": "",
+      "weight": "",
+      "category": "Food, Beverages & Tobacco > Food Items > Snack Foods > Snack Cakes",
+      "lowest_recorded_price": 0,
+      "highest_recorded_price": 11.99,
+      "images": [
+        "https://target.scene7.com/is/image/Target/GUEST_4ae05e5d-27ab-44c3-947e-556fa799c43f?wid=1000&hei=1000"
+      ],
+      "offers": [
+        {
+          "merchant": "Target",
+          "domain": "target.com",
+          "title": "Hostess Cherry Cheese Danish - 16.5oz",
+          "currency": "",
+          "list_price": "",
+          "price": 3.49,
+          "shipping": "",
+          "condition": "New",
+          "availability": "",
+          "link": "https://www.upcitemdb.com/norob/alink/?id=y2w243y213039444z2&tid=1&seq=1795727422&plt=08b13c86473776494136f22c83367ad0",
+          "updated_t": 1631945989
+        }
+      ],
+      "elid": "397456220174"
+    }
+  ]
+}

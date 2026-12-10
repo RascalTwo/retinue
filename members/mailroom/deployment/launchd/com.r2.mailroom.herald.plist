@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  __REPO__ and __NODE__ are substituted by install.sh. Do not install this file directly.
+  See the steward plist for why the paths are shaped this way; the reasoning is identical.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.r2.mailroom.herald</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__NODE__</string>
+    <string>--env-file=.env</string>
+    <string>services/herald/src/main.ts</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>ThrottleInterval</key>
+  <integer>60</integer>
+
+  <key>StandardOutPath</key>
+  <string>__LOGS__/herald.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOGS__/herald.log</string>
+</dict>
+</plist>

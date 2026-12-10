@@ -1,0 +1,10 @@
+{
+  "slack_team": "T0123456789",
+  "slack_domain": "my-workspace",
+  "channel_prefixes": ["alerts"],
+  "channel_names": ["github-support"],
+  "team": "the platform team",
+  "repos_dir": "~/code",
+  "repos": ["my-api", "my-web", "my-infra"],
+  "github_org": "my-org"
+}

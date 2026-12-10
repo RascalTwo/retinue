@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs steno's ./check before a commit. Hooks are shared by every retinue member and
+# worktree, so this is a no-op unless the commit touches members/steno/ AND this
+# worktree has the check script. Note: ./check tests the working tree, not the index.
+git diff --cached --name-only | grep -q '^members/steno/' || exit 0
+check="$(git rev-parse --show-toplevel)/members/steno/check"
+[ -x "$check" ] || exit 0
+exec "$check"

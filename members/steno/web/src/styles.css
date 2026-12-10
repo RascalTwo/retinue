@@ -1,0 +1,279 @@
+/* A stenographer's pad: green-grey paper, faint ruling, a red centre line splitting
+   this machine from the others. One bold thing (the pad); the rest stays quiet. */
+:root {
+  --paper: #f2f5f0;
+  --sidebar: #e2e9e1;
+  --ink: #1d2a35;
+  --muted: #56666e;
+  --rule: #cfdcd2;
+  --margin: #c0584d;
+  --alarm: #a8453b;     /* the margin's red, dark enough for text and white-on-red (4.5:1) */
+  --bar: #2a5781;
+  --warn: #9a5f0c;
+  --line: 28px;
+  --serif: "Iowan Old Style", Charter, "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 15px/var(--line) var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, dl, ol { margin: 0; }
+/* line-height 1: a smaller font on the inherited 28px line sits lower, and grows the line */
+code { font-size: 0.9em; line-height: 1; background: var(--sidebar); padding: 1px 5px; border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+
+.shell { display: grid; grid-template-columns: 200px 1fr; min-height: 100vh; }
+.shell.folded { grid-template-columns: 40px 1fr; }
+.sidebar .fold { background: none; border: 0; color: inherit; cursor: pointer; font-size: 16px; padding: 4px 8px; float: right; }
+.shell.folded .sidebar { padding-left: 0; padding-right: 0; }
+.shell.folded .sidebar .fold { float: none; display: block; margin: 0 auto; }
+
+.sidebar { background: var(--sidebar); padding: 20px 12px; border-right: 1px solid var(--rule); }
+.wordmark { font: italic 600 26px/1 var(--serif); padding: 0 10px 20px; letter-spacing: -0.01em; }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar a {
+  display: block; padding: 2px 10px; border-radius: 6px;
+  color: var(--muted); text-decoration: none;
+}
+.sidebar a:hover { color: var(--ink); background: #d5ded4; }
+.sidebar a[aria-current="page"] { color: var(--ink); background: var(--paper); font-weight: 600; }
+
+.screen { padding: 24px 32px 48px; max-width: 1100px; }
+.screen:has(.review) { max-width: none; }
+.screen h1 { font: 600 28px/var(--line) var(--serif); margin-bottom: var(--line); }
+.placeholder p { max-width: 60ch; color: var(--muted); }
+
+.pad { display: grid; grid-template-columns: 1fr 1fr; }
+
+/* The ruling. Each block of text carries its own lines, starting at its own top, so a
+   wrapped line always sits on a rule however tall the blocks above it came out. (One
+   grid behind the whole pad drifted: the headings' tags and the big figures made
+   blocks a few pixels taller than whole lines, and every row below wrote between the
+   rules.) The browser suite checks every ruled block is a whole number of lines. */
+.pad :is(h2, h3, p, dt, dd, li), .lines li, .hits li, .results h2, .ruled-table td,
+.ruled-table th {
+  background: linear-gradient(transparent calc(var(--line) - 1px), var(--rule) 0) 0 0 / 100% var(--line);
+}
+.column { padding: 0 28px var(--line) 0; }
+.others { border-left: 2px solid var(--margin); padding: 0 0 var(--line) 28px; }
+
+h2 { font: 600 17px/var(--line) var(--sans); margin-bottom: var(--line); }
+h3 { font: 600 15px/var(--line) var(--sans); }
+.tag { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; vertical-align: top; }
+
+/* Flex, fixed at two lines: an inline 56px numeral would stretch its line box past the
+   ruling. Likewise .tag is top-aligned: baseline-aligning 13px text grows a 28px line. */
+.figure { display: flex; align-items: baseline; height: calc(var(--line) * 2); }
+.figure .big { font: 500 56px/1 var(--serif); letter-spacing: -0.02em; }
+.figure.small .big { font-size: 34px; }
+.of { color: var(--muted); white-space: pre; }
+
+.bar { height: 8px; margin: 10px 0; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--bar); border-radius: 4px;
+            transition: width 600ms ease; }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; column-gap: 20px;
+         margin: var(--line) 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.warn { color: var(--warn); }
+.hint { color: var(--muted); font-size: 13px; }
+.problem { color: var(--alarm); font-weight: 500; margin-bottom: var(--line); }
+
+.gears { margin-bottom: var(--line); }
+.gears fieldset { border: 0; padding: 0; margin: 0; line-height: var(--line); }
+.gears legend { float: left; width: 11.5em; padding: 0; }
+.gears label { margin-right: 14px; cursor: pointer; }
+.gears input { margin: 0 4px 0 0; accent-color: var(--bar); }
+.gears fieldset:disabled { opacity: 0.6; cursor: progress; }
+
+.queue { padding: 0; list-style-position: inside; }
+.queue li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.machine { margin-bottom: var(--line); }
+
+/* Recordings, Search, Transcript */
+.filters { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: var(--line); }
+.filters label { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
+input, select, button { font: inherit; color: var(--ink); }
+.filters :is(input, select), [role="search"] input {
+  height: var(--line); padding: 0 6px; border: 1px solid var(--rule); border-radius: 4px;
+  background: #fbfcfa;
+}
+.pager, [role="search"] { display: flex; gap: 8px; margin: var(--line) 0; }
+[role="search"] input { flex: 1; max-width: 520px; }
+.pager button, [role="search"] button {
+  height: var(--line); padding: 0 12px; border: 1px solid var(--rule); border-radius: 14px;
+  background: var(--paper); cursor: pointer;
+}
+.pager button:disabled { opacity: 0.45; cursor: default; }
+a { color: var(--bar); }
+
+.ruled-table { width: 100%; border-collapse: collapse; }
+.ruled-table :is(th, td) { padding: 0 16px 0 0; text-align: left; vertical-align: top; }
+.ruled-table th { font-weight: 600; color: var(--muted); font-size: 13px; }
+.ruled-table .when, .ruled-table .num { white-space: nowrap; }
+.ruled-table .num { text-align: right; }
+.ruled-table .name { overflow-wrap: anywhere; }
+.notes .tag { margin: 0 8px 0 0; }
+
+.results { list-style: none; padding: 0; }
+.results > li { margin-bottom: var(--line); }
+.results h2 { margin: 0; }
+.hits, .lines { list-style: none; padding: 0; margin: 0; }
+.hits a { display: flex; gap: 14px; color: var(--ink); text-decoration: none; }
+.hits a:hover { color: var(--bar); }
+mark { background: #f3e2a4; color: inherit; border-radius: 2px; padding: 0 1px; }
+.time { color: var(--muted); flex: none; width: 5ch; text-align: right; }
+.more { display: inline-block; margin-top: var(--line); }
+
+.transcript .hint { margin-bottom: var(--line); }
+.lines li { display: grid; grid-template-columns: 5ch 1fr; column-gap: 14px; }
+.lines li > button {
+  padding: 0; border: 0; background: none; text-align: left; line-height: inherit; cursor: pointer;
+}
+.lines button.line { display: grid; grid-template-columns: 16ch 1fr; gap: 14px; width: 100%; }
+.lines button.play { text-align: right; color: var(--muted); }
+.lines button.play:hover, .lines button.play[aria-pressed="true"] { color: var(--bar); }
+.lines button.line:hover .said, .lines li:has([aria-pressed="true"]) .said { color: var(--bar); }
+.lines [aria-busy="true"] { cursor: progress; }
+.lines .target { box-shadow: inset 3px 0 0 var(--margin); padding-left: 8px; }
+.speaker { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.speaker.solid { font-weight: 600; }
+.speaker.unknown { color: var(--muted); }
+.speaker.probable { color: var(--muted); font-style: italic; }
+.clip-problem { position: sticky; top: 0; background: var(--paper); z-index: 1; }
+
+@media (max-width: 800px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .sidebar ul { display: flex; gap: 4px; flex-wrap: wrap; }
+  .pad { grid-template-columns: 1fr; }
+  .others { border-left: 0; border-top: 2px solid var(--margin); padding: var(--line) 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Review: buttons, the session banner, the in-page modal */
+.row { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.labeller button, .session button, .modal button, .listen button, button.primary {
+  height: var(--line); padding: 0 12px; border: 1px solid var(--rule); border-radius: 14px;
+  background: var(--paper); cursor: pointer; white-space: nowrap;
+}
+button.primary { background: var(--bar); border-color: var(--bar); color: #fff; }
+button.danger { background: var(--alarm); border-color: var(--alarm); color: #fff; }
+button.big { height: calc(var(--line) * 1.5); padding: 0 22px; font-size: 16px; border-radius: 21px; }
+button:disabled { opacity: 0.45; cursor: default; }
+kbd { font: 11px/1 var(--sans); color: var(--muted); border: 1px solid var(--rule);
+      border-radius: 3px; padding: 1px 4px; margin-left: 4px; background: #fbfcfa; }
+button.primary kbd { color: #fff; background: transparent; border-color: #ffffff66; }
+
+.session {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
+  margin: -8px 0 var(--line); padding: 6px 12px; border-radius: 8px;
+  background: #e9eef6; border-left: 3px solid var(--bar);
+}
+.modal { background: var(--paper); color: var(--ink); border: 0; border-radius: 10px; padding: 24px 28px;
+         width: min(460px, 92vw); box-shadow: 0 12px 40px #1d2a3540; }
+.modal::backdrop { background: #1d2a3555; }
+.modal h2 { margin-bottom: 8px; font: 600 20px/var(--line) var(--serif); }
+.modal p { margin-bottom: 8px; }
+.modal .hint { line-height: 1.5; }
+.modal .row { margin-top: 12px; justify-content: flex-end; display: flex; }
+
+.review .lede { max-width: 60ch; margin-bottom: var(--line); font-size: 16px; }
+.progress { margin-bottom: 16px; }
+.card { max-width: 760px; padding: 24px 28px; background: #fbfcfa; border: 1px solid var(--rule);
+        border-radius: 10px; margin-bottom: 16px; }
+.card .card-title { margin-bottom: 4px; font: 600 15px/var(--line) var(--sans); color: var(--muted); }
+.card .card-title:focus { outline: none; }
+.card .where { margin-bottom: 16px; }
+.listen button[aria-pressed="true"] {
+  background: var(--bar); border-color: var(--bar); color: #fff;
+}
+.listen button[aria-pressed="true"] kbd { color: #fff; background: transparent; border-color: #ffffff66; }
+.card .context { color: var(--muted); font: 16px/var(--line) var(--serif); }
+.card .said { margin: 6px 0; font: 24px/1.4 var(--serif); color: var(--ink); }
+.who { display: grid; grid-template-columns: max-content 1fr; column-gap: 16px; margin: 20px 0 12px; }
+.who dt { color: var(--muted); }
+.who dd { margin: 0; }
+.who .speaker { font-size: 15px; }
+.listen { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.listen .problem { margin: 0; }
+.labeller { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.labeller .rename { display: inline-flex; gap: 6px; }
+.labeller input { height: var(--line); padding: 0 8px; border: 1px solid var(--rule); border-radius: 4px;
+                  background: #fff; width: 18ch; }
+.keys { margin-top: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Transcript: a selected line opens its labeller; an unsaved answer reads as pending */
+.lines .selected { background-color: #fbfcfa; }
+.inline-label { grid-column: 1 / -1; padding: 0 0 var(--line) calc(5ch + 14px); }
+.inline-label .labeller { min-height: var(--line); }
+.inline-label .hint { margin: 0; }
+.speaker.pending { color: var(--bar); font-weight: 600; font-style: normal; }
+
+/* Catalog, People, a recording's actions */
+.sheets > section, .people > section { margin-bottom: calc(var(--line) * 1.5); max-width: 900px; }
+.sheets h3 { margin-top: var(--line); }
+ul.plain, ol.plain { list-style: none; padding: 0; margin: 0 0 var(--line); }
+ul.plain ul.plain { margin: 0 0 0 2ch; }
+.pending-move { box-shadow: inset 3px 0 0 var(--warn); padding-left: 8px; }
+form.add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+form.add label, .rename-person label { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
+form.add input, .rename-person input:not([type]), .confirm-name input {
+  height: var(--line); padding: 0 6px; border: 1px solid var(--rule); border-radius: 4px; background: #fbfcfa;
+}
+form.add input:not([size]) { width: 36ch; }
+/* :where, so .primary and .danger (same specificity otherwise) still colour their buttons */
+:where(.sheets, .people, .record-actions) button {
+  height: var(--line); padding: 0 12px; border: 1px solid var(--rule); border-radius: 14px;
+  background: var(--paper); cursor: pointer; white-space: nowrap;
+}
+.record-actions { margin-bottom: var(--line); }
+.record-actions > .row { display: flex; margin-bottom: 4px; }
+.record-actions p { margin: 0 0 4px; }
+.downloads a { font-size: 13px; }
+.transcript .downloads .hint { margin: 0; }
+.rename-person { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+.confirm-name { display: grid; gap: 6px; margin-top: 8px; }
+.rename-row td { padding-left: 2ch; }
+.modal .path { font: 13px/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+
+/* A voice group: its clips, the one playing marked. */
+.clips { list-style: none; padding: 0; margin: 0.75rem 0; display: grid; gap: 0.4rem; }
+.clips li { display: flex; gap: 0.6rem; align-items: baseline; }
+.card .clips .said { margin: 0; flex: 1; font: 18px/1.4 var(--serif); color: var(--muted); }
+.card .clips li[aria-current] .said { color: var(--ink); }
+.card .clips .said.playing { color: var(--bar); }
+.voice-records { margin-top: 2rem; }
+.voice-records ul { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
+
+/* The clip player: a visible scrubber, the tracks, context, video. */
+.player audio, .player video { width: 100%; margin-top: 10px; }
+.player video { max-height: 75vh; background: #000; border-radius: 6px; }
+/* The box is sized before the video loads, so moving on to the next card never collapses it
+   to nothing and back. */
+.player .clip-video { display: block; aspect-ratio: 16 / 9; height: auto; width: 100%; object-fit: contain; }
+.player-options { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin: 8px 0 2px; }
+.player-options .tracks { display: flex; gap: 12px; border: 0; padding: 0; margin: 0; }
+.player-options label { display: inline-flex; gap: 5px; align-items: center; }
+.card-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+
+/* Two columns on a review card: what was said on the left, however long; the player, the
+   suggestion and the answers on the right, where they stay put from one card to the next. */
+.review .card { max-width: none; }
+.card-cols { display: grid; grid-template-columns: minmax(280px, 2fr) minmax(360px, 3fr); gap: 28px; align-items: start; }
+.card-controls { position: sticky; top: 12px; }
+.card-text .said { max-height: 60vh; overflow-y: auto; }
+@media (max-width: 900px) { .card-cols { grid-template-columns: 1fr; } .card-controls { position: static; } }
+
+.who dd.weak { color: var(--muted); font-style: italic; }
+
+/* A quiet button that reads as a link: "Not in this recording", "Reset names", "Name ×". */
+button.link { background: none; border: 0; padding: 0 2px; color: inherit; text-decoration: underline;
+              text-underline-offset: 2px; cursor: pointer; font: inherit; opacity: 0.8; }
+button.link:hover { opacity: 1; }

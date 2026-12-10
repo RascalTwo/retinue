@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every 15 min: sessions.py sync (a no-op when no chat changed; skipped on battery).
+     Install: sed "s|__HOME__|$HOME|g" this > ~/Library/LaunchAgents/com.recall.sessions.plist, then launchctl bootstrap gui/$(id -u) <that path>.
+     launchd never runs two copies of one job; sessions.py's lock covers a hand-run one. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.recall.sessions</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/uv</string>
+    <string>run</string>
+    <string>--quiet</string>
+    <string>--script</string>
+    <string>__HOME__/retinue/members/recall/sessions.py</string>
+    <string>sync</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>900</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>__HOME__/.local/state/recall/sessions.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/.local/state/recall/sessions.log</string>
+</dict>
+</plist>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Render {wx} and {state} per Mac before loading; see ../README.md. Never starts by itself: usher kickstarts it.
+     launchd starts wx directly so that wx alone answers for the Accessibility grant. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.r2.usher.webex</string>
+  <key>ProgramArguments</key>
+  <array><string>{wx}</string><string>--days</string><string>30</string></array>
+  <key>StandardOutPath</key><string>{state}/wx.log</string>
+  <key>StandardErrorPath</key><string>{state}/wx.log</string>
+</dict>
+</plist>

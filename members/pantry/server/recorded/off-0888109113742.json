@@ -1,0 +1,21 @@
+{
+  "code": "0888109113742",
+  "errors": [],
+  "product": {
+    "brands": "Hostess",
+    "categories_tags": ["en:snacks", "en:sweet-snacks", "en:biscuits-and-cakes", "en:cakes"],
+    "code": "0888109113742",
+    "image_front_url": "https://images.openfoodfacts.org/images/products/088/810/911/3742/front_en.8.400.jpg",
+    "packaging_shapes_tags": [],
+    "product_name": "Danish snack cakes 4.79"
+  },
+  "result": { "id": "product_found", "lc_name": "Product found", "name": "Product found" },
+  "status": "success_with_warnings",
+  "warnings": [
+    {
+      "field": { "id": "code", "value": "0888109113742" },
+      "impact": { "id": "none", "lc_name": "None", "name": "None" },
+      "message": { "id": "different_normalized_product_code", "lc_name": "", "name": "" }
+    }
+  ]
+}
